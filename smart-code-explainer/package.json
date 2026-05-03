@@ -1,0 +1,75 @@
+{
+  "name": "smart-code-explainer",
+  "displayName": "Smart Code Explainer",
+  "description": "Quickly understand code with simple, plain-English explanations",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Education"
+  ],
+  "activationEvents": [
+    "onCommand:smartCodeExplainer.explain"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "smartCodeExplainer.explain",
+        "title": "Explain This Code",
+        "category": "Smart Code Explainer"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "smartCodeExplainer.explain",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "smartCodeExplainer.explain",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Smart Code Explainer",
+      "properties": {
+        "smartCodeExplainer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the Smart Code Explainer extension"
+        },
+        "smartCodeExplainer.detailLevel": {
+          "type": "string",
+          "default": "simple",
+          "enum": ["simple", "detailed"],
+          "description": "Level of detail in explanations"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^5.0.0",
+    "@typescript-eslint/parser": "^5.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
